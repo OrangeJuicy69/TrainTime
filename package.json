@@ -1,0 +1,19 @@
+{
+  "name": "traintime",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node out/index.js",
+    "build:start": "pnpm run build && pnpm run start",
+    "dev": "tsx watch src/index.ts",
+    "dev:debug": "tsx --inspect src/index.ts",
+    "dev:debug:brk": "tsx --inspect-brk src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
