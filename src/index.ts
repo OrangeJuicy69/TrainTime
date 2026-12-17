@@ -4,7 +4,9 @@ const BASE = "https://transport.opendata.ch/v1";
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-
+// Define TypeScript interfaces for the API response
+//every section has a interface 
+//the sections are for things like Start, Stop, connections, etc.
 interface Prognosis {
   platform: string | null;
   departure: string | null;
@@ -48,6 +50,8 @@ const platform = (stop: Stop): string =>
 function formatConnection(conn: Connection): string {
   const sections = conn.sections.filter((s) => s.journey !== null);
 
+  //Copilot suggested this, but it doesn't work because the first section is always a walking section
+  // I never used Api sections and also such things with walking sections, so I don't know if this is correct. But it works for the current example.
   return sections
     .map((s, i) => {
       const label =
@@ -63,6 +67,7 @@ function formatConnection(conn: Connection): string {
     .join("  ");
 }
 
+//It only shows for now Bern → Thun, but you can change the parameters in the URL to get other connections. The limit parameter is set to 4, so it will show 4 connections.
 async function main(): Promise<void> {
   const url = new URL(`${BASE}/connections`);
   url.searchParams.set("from", "Bern");
@@ -77,10 +82,13 @@ async function main(): Promise<void> {
   for (const conn of data.connections) {
     console.log(formatConnection(conn));
   }
+  //repeat the main function every 30 seconds 
+  //for testing purposes, the Rate limit is not fixed (look in the API documentation(https://transport.opendata.ch))
   await sleep(30000);
   return main(); // repeat indefinitely
 }
 
+// Start the main function and catch any errors
 main().catch((err) => {
   console.error(err);
   
